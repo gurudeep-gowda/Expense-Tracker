@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ArrowDownRight, ArrowUpRight, Moon, Sun, Plus, Trash2, Sparkles } from "lucide-react";
+import { Inbox, ArrowDownRight, ArrowUpRight, Moon, Sun, Plus, Trash2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CATEGORIES, formatINR, monthlyExpenses, seed, totals, type Category, type Transaction, type TxType } from "@/lib/transactions";
+import { CATEGORIES, formatINR, monthlyExpenses, totals, type Category, type Transaction, type TxType } from "@/lib/transactions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const KEY = "pocket-ledger-tx";
+const KEY = "pocket-ledger-transactions";
 
 function Index() {
   const [txs, setTxs] = useState<Transaction[]>([]);
@@ -31,7 +31,7 @@ function Index() {
 
   useEffect(() => {
     const raw = localStorage.getItem(KEY);
-    setTxs(raw ? JSON.parse(raw) : seed());
+    setTxs(raw ? JSON.parse(raw) : []);
     setDark(localStorage.getItem("pocket-ledger-theme") === "dark");
     setReady(true);
   }, []);
@@ -78,6 +78,7 @@ function Index() {
           <div className="space-y-5 lg:col-span-3">
             <section className="rounded-3xl border bg-card p-5 shadow-card animate-rise [animation-delay:150ms]">
               <h2 className="mb-4 text-lg font-semibold">Monthly expenses</h2>
+              {t.expense === 0 && <p className="-mt-2 mb-2 text-sm text-muted-foreground">Your spending will appear here once you add expenses.</p>}
               <div className="h-56 sm:h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chart} margin={{ left: -10, right: 8, top: 8 }}>
@@ -99,7 +100,13 @@ function Index() {
 
             <section className="rounded-3xl border bg-card p-5 shadow-card animate-rise [animation-delay:250ms]">
               <h2 className="mb-3 text-lg font-semibold">Recent transactions</h2>
-              {recent.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">No transactions yet. Add your first one!</p> : (
+              {recent.length === 0 ? (
+                <div className="flex flex-col items-center gap-3 py-10 text-center animate-rise">
+                  <div className="grid size-16 place-items-center rounded-3xl bg-accent text-accent-foreground"><Inbox className="size-8" /></div>
+                  <p className="font-display text-lg font-semibold">No transactions yet</p>
+                  <p className="max-w-xs text-sm text-muted-foreground">Add your first income or expense using the form to start tracking your money.</p>
+                </div>
+              ) : (
                 <ul className="divide-y">
                   {recent.map((tx, i) => {
                     const c = CATEGORIES[tx.category];

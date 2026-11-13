@@ -33,23 +33,4 @@ export function monthlyExpenses(txs: Transaction[], months = 6, now = new Date()
   return out;
 }
 
-export function seed(now = new Date()): Transaction[] {
-  const d = (mBack: number, day: number) => new Date(now.getFullYear(), now.getMonth() - mBack, day).toISOString().slice(0, 10);
-  const rows: [string, number, TxType, Category, string][] = [
-    ["Monthly salary", 65000, "income", "Salary", d(0, 1)],
-    ["Groceries", 2400, "expense", "Food", d(0, 3)],
-    ["Electricity bill", 1800, "expense", "Bills", d(0, 5)],
-    ["Online course", 3500, "expense", "Education", d(0, 6)],
-    ["Monthly salary", 65000, "income", "Salary", d(1, 1)],
-    ["Goa trip", 12000, "expense", "Travel", d(1, 14)],
-    ["New shoes", 4200, "expense", "Shopping", d(1, 20)],
-    ["Restaurants", 3100, "expense", "Food", d(2, 10)],
-    ["Internet bill", 999, "expense", "Bills", d(2, 4)],
-    ["Clothes", 5600, "expense", "Shopping", d(3, 12)],
-    ["Train tickets", 2200, "expense", "Travel", d(4, 8)],
-    ["Books", 1500, "expense", "Education", d(5, 18)],
-  ];
-  return rows.map(([title, amount, type, category, date], i) => ({ id: `seed-${i}`, title, amount, type, category, date }));
-}
-
 export const formatINR = (n: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
