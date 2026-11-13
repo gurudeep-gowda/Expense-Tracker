@@ -32,7 +32,7 @@ function Index() {
   useEffect(() => {
     const raw = localStorage.getItem(KEY);
     setTxs(raw ? JSON.parse(raw) : []);
-    setDark(localStorage.getItem("pocket-ledger-theme") === "dark");
+    setDark(document.documentElement.classList.contains("dark"));
     setReady(true);
   }, []);
   useEffect(() => { if (ready) localStorage.setItem(KEY, JSON.stringify(txs)); }, [txs, ready]);
