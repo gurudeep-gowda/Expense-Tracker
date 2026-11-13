@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Cell, Pie, PieChart, Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Inbox, ArrowDownRight, ArrowUpRight, Moon, Sun, Plus, Trash2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CATEGORIES, formatINR, monthlyExpenses, totals, type Category, type Transaction, type TxType } from "@/lib/transactions";
+import { CATEGORIES, formatINR, monthlyExpenses, spendingByCategory, totals, type Category, type Transaction, type TxType } from "@/lib/transactions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,6 +43,7 @@ function Index() {
 
   const t = useMemo(() => totals(txs), [txs]);
   const chart = useMemo(() => monthlyExpenses(txs), [txs]);
+  const pie = useMemo(() => spendingByCategory(txs), [txs]);
   const recent = useMemo(() => [...txs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8), [txs]);
 
   return (
@@ -96,6 +97,41 @@ function Index() {
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
+            </section>
+
+            <section className="rounded-3xl border bg-card p-5 shadow-card animate-rise [animation-delay:200ms]">
+              <h2 className="mb-4 text-lg font-semibold">Spending by category</h2>
+              {pie.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">Add an expense to see where your money goes.</p> : (
+                <div className="flex flex-col items-center gap-5 sm:flex-row">
+                  <div className="relative h-52 w-52 shrink-0">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie data={pie} dataKey="total" nameKey="category" innerRadius="58%" outerRadius="100%" paddingAngle={3} cornerRadius={6} stroke="none" animationDuration={900}>
+                          {pie.map((p) => <Cell key={p.category} fill={`var(--color-cat-${p.category.toLowerCase()})`} />)}
+                        </Pie>
+                        <Tooltip formatter={(v: number) => formatINR(v)} contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 12 }} itemStyle={{ color: "var(--color-popover-foreground)" }} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                    <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
+                      <div><p className="text-xs text-muted-foreground">Spent</p><p className="font-display font-bold">{formatINR(t.expense)}</p></div>
+                    </div>
+                  </div>
+                  <ul className="w-full space-y-2">
+                    {pie.map((p) => {
+                      const c = CATEGORIES[p.category];
+                      const Icon = c.icon;
+                      return (
+                        <li key={p.category} className="flex items-center gap-3 text-sm">
+                          <span className={`grid size-8 place-items-center rounded-xl ${c.bg} ${c.color}`}><Icon className="size-4" /></span>
+                          <span className="flex-1 font-medium">{p.category}</span>
+                          <span className="text-muted-foreground tabular-nums">{Math.round((p.total / t.expense) * 100)}%</span>
+                          <span className="w-20 text-right font-semibold tabular-nums">{formatINR(p.total)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </section>
 
             <section className="rounded-3xl border bg-card p-5 shadow-card animate-rise [animation-delay:250ms]">

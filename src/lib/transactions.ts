@@ -33,4 +33,10 @@ export function monthlyExpenses(txs: Transaction[], months = 6, now = new Date()
   return out;
 }
 
+export function spendingByCategory(txs: Transaction[]) {
+  const map = new Map<Category, number>();
+  for (const t of txs) if (t.type === "expense") map.set(t.category, (map.get(t.category) ?? 0) + t.amount);
+  return [...map].map(([category, total]) => ({ category, total })).sort((a, b) => b.total - a.total);
+}
+
 export const formatINR = (n: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
