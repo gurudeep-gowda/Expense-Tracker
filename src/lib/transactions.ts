@@ -114,3 +114,16 @@ export function expensesToCsv(txs: Transaction[]) {
   const rows = txs.filter((t) => t.type === "expense").map((t) => [t.title, t.amount, t.category, t.date]);
   return [["Title", "Amount (INR)", "Category", "Date"], ...rows].map((row) => row.map(escapeCell).join(",")).join("\r\n");
 }
+
+export interface SavingsGoal { id: string; name: string; target: number; saved: number; }
+
+export function goalProgress(goal: Pick<SavingsGoal, "target" | "saved">) {
+  if (!(goal.target > 0)) return { percent: 0, barPercent: 0, reached: false, remaining: 0 };
+  const percent = (goal.saved / goal.target) * 100;
+  return { percent, barPercent: Math.min(100, Math.max(0, percent)), reached: goal.saved >= goal.target, remaining: Math.max(0, goal.target - goal.saved) };
+}
+
+export function addToGoal(goals: SavingsGoal[], id: string, amount: number) {
+  if (!(amount > 0)) return goals;
+  return goals.map((g) => (g.id === id ? { ...g, saved: g.saved + amount } : g));
+}

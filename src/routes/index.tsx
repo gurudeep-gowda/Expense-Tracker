@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { GoalsSection } from "@/components/GoalsSection";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -243,6 +244,8 @@ function Index() {
             <p className="mt-4 rounded-2xl bg-muted p-3 text-sm text-muted-foreground">No budget set yet. Enter an amount above to see your spending progress.</p>
           )}
         </section>
+
+        <GoalsSection />
 
         <div className="grid gap-5 lg:grid-cols-5">
           <div className="space-y-5 lg:col-span-3">

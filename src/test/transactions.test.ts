@@ -68,3 +68,17 @@ describe("transactions", () => {
     expect(csv).toBe('"Title","Amount (INR)","Category","Date"\r\n"Lunch, ""team""","250","Food","2026-12-01"');
   });
 });
+
+import { addToGoal, goalProgress } from "@/lib/transactions";
+describe("savings goals", () => {
+  it("adding money increases only that goal's saved amount", () => {
+    const goals = [{ id: "a", name: "Trip", target: 1000, saved: 100 }, { id: "b", name: "Phone", target: 500, saved: 0 }];
+    expect(addToGoal(goals, "a", 250).map((g) => g.saved)).toEqual([350, 0]);
+    expect(addToGoal(goals, "a", -5)).toBe(goals);
+  });
+  it("goal is reached at exactly its target and the bar caps at 100", () => {
+    expect(goalProgress({ target: 1000, saved: 999 })).toMatchObject({ reached: false, remaining: 1 });
+    expect(goalProgress({ target: 1000, saved: 1000 })).toMatchObject({ reached: true, percent: 100 });
+    expect(goalProgress({ target: 1000, saved: 1500 })).toMatchObject({ reached: true, barPercent: 100, remaining: 0 });
+  });
+});

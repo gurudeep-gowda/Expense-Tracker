@@ -68,10 +68,10 @@
   --border: oklch(0.91 0.015 210);
   --input: oklch(0.91 0.015 210);
   --ring: oklch(0.62 0.15 175);
-  --cat-food: oklch(0.72 0.17 55);
+  --cat-food: oklch(0.7 0.19 40);
   --cat-travel: oklch(0.65 0.15 240);
   --cat-shopping: oklch(0.65 0.2 350);
-  --cat-bills: oklch(0.7 0.15 90);
+  --cat-bills: oklch(0.78 0.16 90);
   --cat-salary: oklch(0.65 0.16 155);
   --cat-education: oklch(0.6 0.15 280);
   --gradient-hero: linear-gradient(135deg, oklch(0.55 0.14 190), oklch(0.62 0.15 165) 50%, oklch(0.75 0.15 120));
