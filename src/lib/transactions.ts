@@ -40,3 +40,77 @@ export function spendingByCategory(txs: Transaction[]) {
 }
 
 export const formatINR = (n: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+
+export function dateKey(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+export function dashboardSummary(txs: Transaction[], now = new Date()) {
+  const today = dateKey(now);
+  const month = today.slice(0, 7);
+  return {
+    monthSpent: txs.filter((t) => t.type === "expense" && t.date.startsWith(month)).reduce((sum, t) => sum + t.amount, 0),
+    todaySpent: txs.filter((t) => t.type === "expense" && t.date === today).reduce((sum, t) => sum + t.amount, 0),
+    transactionCount: txs.length,
+  };
+}
+
+export interface TransactionFilters {
+  search: string;
+  category: Category | "All";
+  fromDate: string;
+  toDate: string;
+}
+
+export function filterTransactions(txs: Transaction[], filters: TransactionFilters) {
+  const query = filters.search.trim().toLowerCase();
+  return txs.filter((t) => {
+    if (query && !`${t.title} ${t.category}`.toLowerCase().includes(query)) return false;
+    if (filters.category !== "All" && t.category !== filters.category) return false;
+    if (filters.fromDate && t.date < filters.fromDate) return false;
+    if (filters.toDate && t.date > filters.toDate) return false;
+    return true;
+  });
+}
+
+export function budgetProgress(spent: number, budget: number) {
+  if (!(budget > 0)) return { percent: 0, barPercent: 0, tone: "normal" as const, exceeded: false };
+  const percent = (spent / budget) * 100;
+  return {
+    percent,
+    barPercent: Math.min(100, Math.max(0, percent)),
+    tone: percent >= 100 ? ("limit" as const) : percent >= 80 ? ("warning" as const) : ("normal" as const),
+    exceeded: spent > budget,
+  };
+}
+
+export function createSampleExpenses(now = new Date()): Transaction[] {
+  const samples: { title: string; amount: number; category: Category; daysAgo: number }[] = [
+    { title: "Weekly groceries", amount: 840, category: "Food", daysAgo: 0 },
+    { title: "Metro card recharge", amount: 300, category: "Travel", daysAgo: 1 },
+    { title: "Team lunch", amount: 620, category: "Food", daysAgo: 2 },
+    { title: "Electricity bill", amount: 1450, category: "Bills", daysAgo: 3 },
+    { title: "Running shoes", amount: 2499, category: "Shopping", daysAgo: 5 },
+    { title: "Online design course", amount: 1299, category: "Education", daysAgo: 8 },
+    { title: "Movie snacks", amount: 450, category: "Food", daysAgo: 12 },
+    { title: "Monthly bus pass", amount: 750, category: "Travel", daysAgo: 16 },
+    { title: "Phone bill", amount: 499, category: "Bills", daysAgo: 22 },
+    { title: "Household supplies", amount: 980, category: "Shopping", daysAgo: 30 },
+    { title: "Technical books", amount: 640, category: "Education", daysAgo: 38 },
+    { title: "Weekend train tickets", amount: 1100, category: "Travel", daysAgo: 47 },
+    { title: "Dinner with friends", amount: 760, category: "Food", daysAgo: 58 },
+    { title: "Water bill", amount: 380, category: "Bills", daysAgo: 70 },
+    { title: "Study materials", amount: 520, category: "Education", daysAgo: 85 },
+  ];
+  return samples.map((sample) => {
+    const date = new Date(now);
+    date.setDate(now.getDate() - sample.daysAgo);
+    return { id: crypto.randomUUID(), title: sample.title, amount: sample.amount, type: "expense", category: sample.category, date: dateKey(date) };
+  });
+}
+
+export function expensesToCsv(txs: Transaction[]) {
+  const escapeCell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
+  const rows = txs.filter((t) => t.type === "expense").map((t) => [t.title, t.amount, t.category, t.date]);
+  return [["Title", "Amount (INR)", "Category", "Date"], ...rows].map((row) => row.map(escapeCell).join(",")).join("\r\n");
+}
