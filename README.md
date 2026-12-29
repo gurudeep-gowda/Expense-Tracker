@@ -18,7 +18,10 @@ It provides a simple interface to understand spending habits and manage personal
 Developed using Lovable AI. The exact frontend framework, backend and database technologies will be documented after verification.
 
 ## Live Application
-https://bright-budget-basket.lovable.app/
+https://bright-budget-basket.lovable.app/  
+
+## Project Report 
+mini project report.pdf
 
 ## Source Code
 https://github.com/gurudeep-gowda/Expense-Tracker
