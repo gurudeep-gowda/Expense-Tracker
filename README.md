@@ -21,7 +21,7 @@ Developed using Lovable AI. The exact frontend framework, backend and database t
 https://bright-budget-basket.lovable.app/  
 
 ## Project Report 
-mini project report.pdf
+https://github.com/gurudeep-gowda/Expense-Tracker/blob/2c716ad83f23daeb109ff4ad1882344b13d0b2fa/mini%20project%20report.pdf
 
 ## Source Code
 https://github.com/gurudeep-gowda/Expense-Tracker
