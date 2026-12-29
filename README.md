@@ -1,54 +1,29 @@
-# Bright Budget Basket
+# Smart Expense Tracker
 
-Create a modern responsive Expense Tracker web app.
+**A Web-Based Personal Expense Management System**
 
-Features:
+## Project Overview
+Smart Expense Tracker is a web application designed to help users record, organise and monitor their daily income and expenses.
 
-Dashboard with total balance
+It provides a simple interface to understand spending habits and manage personal finances.
 
-Income and expense cards
+## Key Features
+- Record income and expenses.
+- Track available balance.
+- Organise transactions by category.
+- View transaction history.
+- Monitor spending patterns.
 
-Add transaction form
+## Technology Stack
+Developed using Lovable AI. The exact frontend framework, backend and database technologies will be documented after verification.
 
-Transaction categories:
+## Live Application
+https://bright-budget-basket.lovable.app/
 
-  Food, Travel, Shopping, Bills, Salary, education 
+## Source Code
+https://github.com/gurudeep-gowda/Expense-Tracker
 
-Recent transactions list
-
-Monthly expense chart
-
-Clean modern UI
-
-Dark mode toggle
-
-Mobile responsive
-
-Use beautiful gradients and cards
-
-Add icons for categories
-
-Include good animations for smooth experience
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://bright-budget-basket.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/62335240-2f17-45c4-9b30-635873d65b74).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Academic Details
+First-Year Engineering Mini-Project  
+CMR Institute of Technology, Bengaluru  
+Department of Artificial Intelligence and Machine Learning
